@@ -118,6 +118,14 @@ def test_missing_icalbuddy_is_reported(monkeypatch):
         alarm._read_calendar_events(18)
 
 
+def test_calendar_dry_run_counts_the_alerts_and_sends_none(monkeypatch):
+    soon = alarm.datetime.now() + alarm.timedelta(hours=1)
+    monkeypatch.setattr(alarm, "_read_calendar_events", lambda horizon: [alarm.Alert(soon, "Standup", "Standup")] * 2)
+    monkeypatch.setattr(alarm, "_dispatch", lambda *a, **kw: pytest.fail("a dry run sent an alert"))
+    result = invoke("sync-calendar", "--dry-run")
+    assert "would schedule 2 alert(s)" in result.output
+
+
 def test_reminder_values_are_arguments_not_script(monkeypatch):
     seen = {}
 

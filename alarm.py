@@ -402,13 +402,14 @@ def sync_calendar(
         fire_at = ev.when - lead_td
         late = fire_at <= datetime.now()
         table.add_row(escape(ev.label), f"{ev.when:%H:%M}", "PAST" if late else f"{fire_at:%H:%M}")
-        if late or dry_run:
+        if late:
             continue
-        _dispatch(Alert(fire_at, ev.label, f"{ev.label} at {ev.when:%H:%M}"), target)
+        if not dry_run:
+            _dispatch(Alert(fire_at, ev.label, f"{ev.label} at {ev.when:%H:%M}"), target)
         scheduled += 1
     console.print(table)
     console.print(
-        f"[green]✓[/green] scheduled {scheduled} alert(s)" + (" (dry-run)" if dry_run else "")
+        f"[green]✓[/green] {'would schedule' if dry_run else 'scheduled'} {scheduled} alert(s)" + (" (dry-run)" if dry_run else "")
     )
 
 

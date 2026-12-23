@@ -4,6 +4,8 @@ A small command line tool that sets an iPhone alert from your computer, using ma
 
 Started Wed 1 Jul 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![A dry run lists a phone alert five minutes before each calendar event, then previews a reminder for one call and a Clock alarm for the morning.](docs/demo.svg)
+
 ## Backends
 
 | Backend | What you get | Needs |
