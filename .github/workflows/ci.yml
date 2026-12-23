@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: |
+          pipx install uv
+          # pipx's app folder is not on PATH on every machine, so add it for the next steps.
+          pipx environment --value PIPX_BIN_DIR >> "$GITHUB_PATH"
+      - run: uv run --with-requirements alarm.py --with pytest pytest -q
